@@ -26,6 +26,10 @@ export function ClaimButton({ reward, txStatus, onClaim }: Props) {
     >
       {isPending
         ? 'Claiming...'
+        : !reward
+        ? 'No Pending Reward'
+        : txStatus === 'failed'
+        ? 'Try Claim Again'
         : reward?.status === 'claimed'
         ? 'Already Claimed'
         : 'Claim Reward'}

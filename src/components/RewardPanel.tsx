@@ -20,6 +20,7 @@ export function RewardPanel() {
   } = useRewards(address)
 
   const pendingReward = rewards?.pendingRewards[0]
+  const latestClaim = rewards?.claimHistory[rewards.claimHistory.length - 1]
   const loading = isLoading && !balance // only show full loading state on first load
 
   return (
@@ -28,7 +29,7 @@ export function RewardPanel() {
       <div className="border border-gray-800 rounded-lg p-4 bg-gray-900">
         <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Off-chain Balance</p>
         <p className="text-lg font-semibold text-white">
-          {loading ? '—' : balance ? `${balance.offChainBalance} ${balance.token}` : '—'}
+          {loading ? '-' : balance ? `${balance.offChainBalance} ${balance.token}` : '-'}
         </p>
       </div>
 
@@ -36,7 +37,7 @@ export function RewardPanel() {
       <div className="border border-gray-800 rounded-lg p-4 bg-gray-900">
         <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">On-chain Balance</p>
         <p className="text-lg font-semibold text-white">
-          {loading ? '—' : onChainBalance ? `${onChainBalance} SPIN` : '—'}
+          {loading ? '-' : onChainBalance ? `${onChainBalance} SPIN` : '-'}
         </p>
       </div>
 
@@ -63,9 +64,27 @@ export function RewardPanel() {
       <div className="border border-gray-800 rounded-lg p-4 bg-gray-900">
         <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Backend Reward Status</p>
         <p className="text-sm text-gray-300">
-          Pending: {rewards?.pendingRewards.length ?? '—'}&nbsp;&nbsp;
-          Claimed: {rewards?.claimHistory.length ?? '—'}
+          Pending: {rewards?.pendingRewards.length ?? '-'}&nbsp;&nbsp;
+          Claimed: {rewards?.claimHistory.length ?? '-'}
         </p>
+        {latestClaim && (
+          <div className="mt-3 border-t border-gray-800 pt-3">
+            <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Latest Claim</p>
+            <p className="text-sm text-gray-300">
+              {latestClaim.amount} {latestClaim.token} - {latestClaim.id}
+            </p>
+            {latestClaim.claimedAt && (
+              <p className="text-xs text-gray-500 mt-1">
+                Claimed: {new Date(latestClaim.claimedAt).toLocaleString()}
+              </p>
+            )}
+            {latestClaim.txHash && (
+              <p className="text-xs text-gray-600 font-mono mt-1 break-all">
+                {latestClaim.txHash}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Claim button */}

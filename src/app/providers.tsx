@@ -10,6 +10,7 @@ import '@rainbow-me/rainbowkit/styles.css'
 // Use only the injected connector (MetaMask, Brave, Coinbase extension, etc.)
 // This avoids WalletConnect, which requires browser-only APIs that crash during SSR.
 const config = createConfig({
+  ssr: true,
   chains: [sepolia, hardhat],
   connectors: [injected()],
   transports: {

@@ -63,20 +63,19 @@ export function useRewards(address: string | undefined) {
         const txHash = await submitClaimTransaction(address, reward.id)
         setState((s) => ({ ...s, txHash }))
 
-        await postClaimReward({ address, rewardId: reward.id, txHash })
-        setState((s) => ({ ...s, txStatus: 'confirmed' }))
-
         const confirmationResult = await waitForConfirmation(txHash)
         if (confirmationResult === 'failed') {
           setState((s) => ({
             ...s,
             txStatus: 'failed',
-            errorMessage: 'Transaction failed on-chain.',
+            errorMessage: 'Transaction failed on-chain. The reward is still pending.',
           }))
           return
         }
 
+        await postClaimReward({ address, rewardId: reward.id, txHash })
         await refresh()
+        setState((s) => ({ ...s, txStatus: 'confirmed' }))
       } catch (err) {
         setState((s) => ({
           ...s,
